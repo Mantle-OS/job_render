@@ -12,9 +12,9 @@
 
 #include "job_drm_simple_device.h"
 
+#include "jobrender_export.h"
 namespace job::render {
-
-class JobKmsSimpleSurface
+class JOBRENDER_EXPORT JobKmsSimpleSurface
 {
 public:
     using Ptr  = std::shared_ptr<JobKmsSimpleSurface>;

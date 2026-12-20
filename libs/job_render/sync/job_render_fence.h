@@ -2,10 +2,10 @@
 
 #include <chrono>
 #include <memory>
-
+#include "jobrender_export.h"
 namespace job::render {
 
-class JobRenderFence
+class JOBRENDER_EXPORT JobRenderFence
 {
 public:
     using Ptr  = std::shared_ptr<JobRenderFence>;

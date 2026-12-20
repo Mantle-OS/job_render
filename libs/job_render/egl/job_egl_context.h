@@ -8,6 +8,7 @@
 #include <EGL/egl.h>
 
 #include "job_egl_config.h"
+#include "jobrender_export.h"
 
 namespace job::render {
 
@@ -17,7 +18,7 @@ enum class EglClientApi : std::uint8_t
     OpenGlEs
 };
 
-class JobEglContext
+class JOBRENDER_EXPORT JobEglContext
 {
 public:
     using Ptr  = std::shared_ptr<JobEglContext>;

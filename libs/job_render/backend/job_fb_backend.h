@@ -7,9 +7,9 @@
 #include "fb/job_fb_device.h"
 #include "fb/job_fb_presenter.h"
 
+#include "jobrender_export.h"
 namespace job::render {
-
-class JobFbBackend
+class JOBRENDER_EXPORT JobFbBackend
 {
 public:
     using Ptr  = std::shared_ptr<JobFbBackend>;

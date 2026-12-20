@@ -23,9 +23,9 @@
 #include "job_drm_property_blob.h"
 #include "job_drm_resources.h"
 
+#include "jobrender_export.h"
 namespace job::render {
-
-class JobDrmDevice final : public io::IODevice
+class JOBRENDER_EXPORT JobDrmDevice final : public io::IODevice
 {
 public:
     using Ptr  = std::shared_ptr<JobDrmDevice>;

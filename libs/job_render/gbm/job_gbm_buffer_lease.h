@@ -13,9 +13,9 @@
 #include "job_gbm_format.h"
 #include "job_gbm_modifier.h"
 
+#include "jobrender_export.h"
 namespace job::render {
-
-class JobGbmBufferLease
+class JOBRENDER_EXPORT JobGbmBufferLease
 {
 public:
     using Ptr  = std::shared_ptr<JobGbmBufferLease>;

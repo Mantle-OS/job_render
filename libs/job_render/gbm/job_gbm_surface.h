@@ -11,10 +11,10 @@
 #include "job_gbm_buffer_plane.h"
 #include "job_gbm_format.h"
 #include "job_gbm_modifier.h"
-
+#include "jobrender_export.h"
 namespace job::render {
 
-class JobGbmSurface
+class JOBRENDER_EXPORT JobGbmSurface
 {
 public:
     using Ptr  = std::shared_ptr<JobGbmSurface>;

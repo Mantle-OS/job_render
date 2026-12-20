@@ -1,38 +1,46 @@
-project(JosephOddBuild_Render
+cmake_minimum_required(VERSION 3.25)
+project(JosephsOddBuilder_Render
     VERSION 0.1
     DESCRIPTION "Render library for Joseph's Odd Builder"
     LANGUAGES CXX
 )
-
 
 set(JOBRENDER_HEADERS
     job_render_application_args.h
     job_render_application.h
 
     job_damage.h
+)
 
+set(JOBRENDER_SOURCES
+    job_render_application_args.cpp
+    job_render_application.cpp
+)
+
+# [input]
+set(JOBRENDER_INPUT_HEADERS
     input/job_udev_monitor.h
     input/job_input_event.h
     input/job_libinput_context.h
     input/job_input_device.h
 )
 
-set(JOBRENDER_SOURCES
-    job_render_application_args.cpp
-    job_render_application.cpp
-
+set(JOBRENDER_INPUT_SOURCES
     input/job_udev_monitor.cpp
     input/job_libinput_context.cpp
 )
 
+# [buffer]
 set(JOBRENDER_BUFFER_HEADERS
     buffer/job_render_buffer_usage.h
     buffer/job_render_buffer_plane.h
     buffer/job_render_buffer_info.h
     buffer/job_render_buffer.h
 )
-# set(JOBRENDER_BUFFER_SOURCES)
 
+set(JOBRENDER_BUFFER_SOURCES)
+
+# [image]
 set(JOBRENDER_IMAGE_HEADERS
     # image/image.h
     # image/image_format.h
@@ -43,7 +51,7 @@ set(JOBRENDER_IMAGE_SOURCES
     # image/image_format.h
 )
 
-
+# [text]
 set(JOBRENDER_TEXT_HEADERS
     # text/font.h
     # text/font_face.h
@@ -58,14 +66,13 @@ set(JOBRENDER_TEXT_HEADERS
     # text/glyph_cache.h
     # text/glyph_rasterizer.h
 )
+
 set(JOBRENDER_TEXT_SOURCES)
 
 ###############################################
-# Backends
+# Backends framebuffer
 ###############################################
 
-###############################################
-# Backends framebuffer
 set(JOBRENDER_FB_HEADERS
     fb/job_fb_bitfield.h
     fb/job_fb_type.h
@@ -74,7 +81,6 @@ set(JOBRENDER_FB_HEADERS
 
     fb/job_fb_fixed_info.h
     fb/job_fb_variable_info.h
-
     fb/job_fb_format_result.h
     fb/job_fb_format.h
 
@@ -91,32 +97,42 @@ set(JOBRENDER_FB_SOURCES
     fb/job_fb_device.cpp
     fb/job_fb_presenter.cpp
 )
-set(JOBRENDER_FB_BACKEND_HEADERS backend/job_fb_backend.h )
-set(JOBRENDER_FB_BACKEND_SOURCES backend/job_fb_backend.cpp )
 
+set(JOBRENDER_FB_BACKEND_HEADERS
+    backend/job_fb_backend.h
+)
+
+set(JOBRENDER_FB_BACKEND_SOURCES
+    backend/job_fb_backend.cpp
+)
 
 ###############################################
-# Backends KMS SIMPLE (No OpenGl) very limited drm_mode_create_dumb
+# Backends KMS SIMPLE (No OpenGL)
+###############################################
+
 set(JOBRENDER_KMS_SIMPLE_HEADERS
     kms_simple/job_drm_simple_device.h
     kms_simple/job_kms_simple_presenter.h
     kms_simple/job_kms_simple_surface.h
-
 )
+
 set(JOBRENDER_KMS_SIMPLE_SOURCES
     kms_simple/job_drm_simple_device.cpp
     kms_simple/job_kms_simple_presenter.cpp
     kms_simple/job_kms_simple_surface.cpp
 )
+
 set(JOBRENDER_KMS_SIMPLE_BACKEND_HEADERS
     backend/job_kms_simple_backend.h
 )
+
 set(JOBRENDER_KMS_SIMPLE_BACKEND_SOURCES
     backend/job_kms_simple_backend.cpp
 )
 
 ###############################################
 # Backends KMS -> EGL -> DRM
+###############################################
 
 set(JOBRENDER_DRM_HEADERS
     drm/job_drm_format.h
@@ -178,6 +194,7 @@ set(JOBRENDER_EGL_HEADERS
     egl/job_egl_context.h
     egl/job_egl_surface.h
 )
+
 set(JOBRENDER_EGL_SOURCES
     egl/job_egl_extensions.cpp
     egl/job_egl_display.cpp
@@ -207,93 +224,138 @@ set(JOBRENDER_SYNC_HEADERS
 )
 
 set(JOBRENDER_SYNC_SOURCES
-    sync/job_render_fence.cpp   # stl posix
-    sync/job_sync_file.cpp      # stl, linux linux/sync_file.h
+    sync/job_render_fence.cpp
+    sync/job_sync_file.cpp
 
-    sync/job_drm_syncobj.cpp    # drm
-
-    sync/job_dma_buf_sync.cpp   # linux/dma-buf.h, posix stl
+    sync/job_drm_syncobj.cpp
+    sync/job_dma_buf_sync.cpp
 )
 
 set(JOBRENDER_KMS_BACKEND_HEADERS
     backend/job_kms_format_negotiator.h
     backend/job_kms_backend.h
 )
+
 set(JOBRENDER_KMS_BACKEND_SOURCES
     backend/job_kms_format_negotiator.cpp
     backend/job_kms_backend.cpp
 )
 
 ###############################################
-# backend wayland
+# Backend Wayland
+###############################################
 
 # scanner cursor and shared friends
 set(JOBRENDER_WAYLAND_HEADERS)
 set(JOBRENDER_WAYLAND_SOURCES)
 
 # server
-set(JOBRENDER_WAYLAND_SERVER_HEADERS
-
-)
-set(JOBRENDER_WAYLAND_SERVER_SOURCES
-
-)
+set(JOBRENDER_WAYLAND_SERVER_HEADERS)
+set(JOBRENDER_WAYLAND_SERVER_SOURCES)
 
 # client
-set(JOBRENDER_WAYLAND_CLIENT_HEADERS
+set(JOBRENDER_WAYLAND_CLIENT_HEADERS)
+set(JOBRENDER_WAYLAND_CLIENT_SOURCES)
 
-)
-set(JOBRENDER_WAYLAND_CLIENT_SOURCES
-
-)
-
-
+###############################################
+# Source selection
+###############################################
 
 set(JOBRENDER_COMPILE_THIS
     ${JOBRENDER_HEADERS}        ${JOBRENDER_SOURCES}
-    # ${JOBRENDER_TEXT_HEADERS}   ${JOBRENDER_TEXT_SOURCES}
-    # ${JOBRENDER_IMAGE_HEADERS}   ${JOBRENDER_IMAGE_SOURCES}
+    ${JOBRENDER_INPUT_HEADERS}  ${JOBRENDER_INPUT_SOURCES}
+    # ${JOBRENDER_TEXT_HEADERS}  ${JOBRENDER_TEXT_SOURCES}
+    # ${JOBRENDER_IMAGE_HEADERS} ${JOBRENDER_IMAGE_SOURCES}
 )
+
+set(JOBRENDER_INCLUDE_DIRS input)
 
 if(JOB_BUILD_RENDER_FB)
     list(APPEND JOBRENDER_COMPILE_THIS
-        ${JOBRENDER_FB_HEADERS}             ${JOBRENDER_FB_SOURCES}
-        ${JOBRENDER_FB_BACKEND_HEADERS}     ${JOBRENDER_FB_BACKEND_SOURCES}
+        ${JOBRENDER_FB_HEADERS}         ${JOBRENDER_FB_SOURCES}
+        ${JOBRENDER_FB_BACKEND_HEADERS} ${JOBRENDER_FB_BACKEND_SOURCES}
+    )
+
+    list(APPEND JOBRENDER_INCLUDE_DIRS fb backend)
+endif()
+
+if(HAS_SIMPLE_KMS)
+    list(APPEND JOBRENDER_COMPILE_THIS
+        ${JOBRENDER_KMS_SIMPLE_HEADERS}         ${JOBRENDER_KMS_SIMPLE_SOURCES}
+        ${JOBRENDER_KMS_SIMPLE_BACKEND_HEADERS} ${JOBRENDER_KMS_SIMPLE_BACKEND_SOURCES}
+    )
+
+    list(APPEND JOBRENDER_INCLUDE_DIRS kms_simple backend)
+endif()
+
+if(HAS_FULL_KMS)
+    list(APPEND JOBRENDER_COMPILE_THIS
+        ${JOBRENDER_BUFFER_HEADERS}      ${JOBRENDER_BUFFER_SOURCES}
+        ${JOBRENDER_DRM_HEADERS}         ${JOBRENDER_DRM_SOURCES}
+        ${JOBRENDER_GBM_HEADERS}         ${JOBRENDER_GBM_SOURCES}
+        ${JOBRENDER_EGL_HEADERS}         ${JOBRENDER_EGL_SOURCES}
+        ${JOBRENDER_SYNC_HEADERS}        ${JOBRENDER_SYNC_SOURCES}
+        ${JOBRENDER_PRESENT_HEADERS}     ${JOBRENDER_PRESENT_SOURCES}
+        ${JOBRENDER_KMS_BACKEND_HEADERS} ${JOBRENDER_KMS_BACKEND_SOURCES}
+    )
+
+    list(APPEND JOBRENDER_INCLUDE_DIRS
+        buffer
+        drm
+        gbm
+        egl
+        sync
+        present
+        backend
     )
 endif()
 
-if(JOB_BUILD_RENDER_KMS)
+if(HAS_WAYLAND)
+    list(APPEND JOBRENDER_COMPILE_THIS
+        ${JOBRENDER_WAYLAND_HEADERS}
+        ${JOBRENDER_WAYLAND_SOURCES}
+    )
 
-    if(HAS_SIMPLE_KMS)
-        list(APPEND JOBRENDER_COMPILE_THIS
-            ${JOBRENDER_KMS_SIMPLE_HEADERS}         ${JOBRENDER_KMS_SIMPLE_SOURCES}
-            ${JOBRENDER_KMS_SIMPLE_BACKEND_HEADERS} ${JOBRENDER_KMS_SIMPLE_BACKEND_SOURCES}
-        )
+    list(APPEND JOBRENDER_COMPILE_DEFINITIONS JOB_RENDER_HAS_WAYLAND)
+
+    if(JOBRENDER_WAYLAND_HEADERS)
+        list(APPEND JOBRENDER_INCLUDE_DIRS wayland)
     endif()
 
-    if(HAS_FULL_KMS)
+    if(JOB_BUILD_RENDER_WAYLAND_CLIENT)
         list(APPEND JOBRENDER_COMPILE_THIS
-            ${JOBRENDER_BUFFER_HEADERS}         ${JOBRENDER_BUFFER_SOURCES}
-            ${JOBRENDER_DRM_HEADERS}            ${JOBRENDER_DRM_SOURCES}
-            ${JOBRENDER_GBM_HEADERS}            ${JOBRENDER_GBM_SOURCES}
-            ${JOBRENDER_EGL_HEADERS}            ${JOBRENDER_EGL_SOURCES}
-            ${JOBRENDER_SYNC_HEADERS}           ${JOBRENDER_SYNC_SOURCES}
-            ${JOBRENDER_PRESENT_HEADERS}        ${JOBRENDER_PRESENT_SOURCES}
-            ${JOBRENDER_KMS_BACKEND_HEADERS}    ${JOBRENDER_KMS_BACKEND_SOURCES}
+            ${JOBRENDER_WAYLAND_CLIENT_HEADERS}
+            ${JOBRENDER_WAYLAND_CLIENT_SOURCES}
         )
+
+        list(APPEND JOBRENDER_COMPILE_DEFINITIONS JOB_RENDER_HAS_WAYLAND_CLIENT)
+
+        if(JOBRENDER_WAYLAND_CLIENT_HEADERS)
+            list(APPEND JOBRENDER_INCLUDE_DIRS wayland-client)
+        endif()
     endif()
 
-endif()
-
-if(JOB_BUILD_RENDER_WAYLAND)
-    list(APPEND JOBRENDER_COMPILE_THIS ${JOBRENDER_WAYLAND_HEADERS} ${JOBRENDER_WAYLAND_SOURCES})
     if(JOB_BUILD_RENDER_WAYLAND_SERVER)
-        list(APPEND JOBRENDER_COMPILE_THIS ${JOBRENDER_WAYLAND_SERVER_HEADERS} ${JOBRENDER_WAYLAND_SERVER_SOURCES})
-    elseif(JOB_BUILD_RENDER_WAYLAND_CLIENT)
-        list(APPEND JOBRENDER_COMPILE_THIS ${JOBRENDER_WAYLAND_CLIENT_HEADERS} ${JOBRENDER_WAYLAND_CLIENT_SOURCES})
+        list(APPEND JOBRENDER_COMPILE_THIS
+            ${JOBRENDER_WAYLAND_SERVER_HEADERS}
+            ${JOBRENDER_WAYLAND_SERVER_SOURCES}
+        )
+
+        list(APPEND JOBRENDER_COMPILE_DEFINITIONS JOB_RENDER_HAS_WAYLAND_SERVER)
+
+        if(JOBRENDER_WAYLAND_SERVER_HEADERS)
+            list(APPEND JOBRENDER_INCLUDE_DIRS wayland-server)
+        endif()
     endif()
 endif()
 
+list(REMOVE_DUPLICATES JOBRENDER_INCLUDE_DIRS)
+
+###############################################
+# Library
+###############################################
+
+set(JOBRENDER_EXPORT ${CMAKE_CURRENT_BINARY_DIR}/jobrender_export.h)
 
 if(BUILD_SHARED_LIBS)
     add_library(JosephsOddBuilder_Render SHARED ${JOBRENDER_COMPILE_THIS})
@@ -301,75 +363,15 @@ else()
     add_library(JosephsOddBuilder_Render STATIC ${JOBRENDER_COMPILE_THIS})
     target_compile_definitions(JosephsOddBuilder_Render PUBLIC JOBRENDER_STATIC_DEFINE)
 endif()
+add_library(Job::Render ALIAS JosephsOddBuilder_Render)
 
-set(JOB_RENDER_EXPORT_FILE ${CMAKE_CURRENT_BINARY_DIR}/jobrender_export.h)
 generate_export_header(JosephsOddBuilder_Render
     BASE_NAME JOBRENDER
-    EXPORT_FILE_NAME "${JOB_RENDER_EXPORT_FILE}"
+    EXPORT_FILE_NAME "${JOBRENDER_EXPORT}"
 )
 
-target_link_libraries(JosephsOddBuilder_Render
-    PUBLIC
-        JosephsOddBuilder_Core
-        JosephsOddBuilder_Threads
-        JosephsOddBuilder_IO
-        # JosephsOddBuilder_Damage
-    PRIVATE
-        Threads::Threads
-        atomic
-        ${XkbCommon_LIBRARIES}
-        ${LibInput_LIBRARIES}
-        ${LibUdev_LIBRARIES}
-        ${Harfbuzz_LIBRARIES}
-)
-
-if(JOB_BUILD_RENDER_KMS)
-    if(HAS_SIMPLE_KMS)
-        target_link_libraries(JosephsOddBuilder_Render PRIVATE
-            ${LibDrm_LIBRARIES}
-        )
-    endif()
-
-    if(HAS_FULL_KMS)
-        target_link_libraries(JosephsOddBuilder_Render PRIVATE
-            ${LibDrm_LIBRARIES}
-            ${LibDri_LIBRARIES}
-            ${LibGbm_LIBRARIES}
-            ${LibEgl_LIBRARIES}
-        )
-    endif()
-endif()
-
-if(JOB_BUILD_RENDER_WAYLAND)
-    target_link_libraries(JosephsOddBuilder_Render PRIVATE
-        ${WaylandCursor_LIBRARIES}
-        ${LibEgl_LIBRARIES}
-        ${WaylandEgl_LIBRARIES}
-    )
-    if(JOB_BUILD_RENDER_WAYLAND_CLIENT)
-        target_link_libraries(JosephsOddBuilder_Render PRIVATE
-            ${XWayland_LIBRARIES}
-            ${WaylandClient_LIBRARIES}
-        )
-    endif()
-
-    if(JOB_BUILD_RENDER_WAYLAND_SERVER)
-        target_link_libraries(JosephsOddBuilder_Render PRIVATE
-            ${WaylandServer_LIBRARIES}
-            ${XWayland_LIBRARIES}
-        )
-    endif()
-endif()
-
-
-set_target_properties(JosephsOddBuilder_Render PROPERTIES
-    VERSION ${PROJECT_VERSION}
-    SOVERSION ${PROJECT_VERSION_MAJOR}
-    OUTPUT_NAME "jobrender"
-    CXX_STANDARD 26
-    CXX_STANDARD_REQUIRED ON
-    CXX_VISIBILITY_PRESET hidden
-    VISIBILITY_INLINES_HIDDEN ON
+target_compile_definitions(JosephsOddBuilder_Render PUBLIC
+    ${JOBRENDER_COMPILE_DEFINITIONS}
 )
 
 target_compile_options(JosephsOddBuilder_Render PRIVATE
@@ -381,175 +383,220 @@ target_link_options(JosephsOddBuilder_Render PRIVATE
     -fcontracts
 )
 
+set_target_properties(JosephsOddBuilder_Render PROPERTIES
+    EXPORT_NAME Render
+    VERSION ${PROJECT_VERSION}
+    SOVERSION ${PROJECT_VERSION_MAJOR}
+    OUTPUT_NAME "JobRender"
+    CXX_STANDARD 26
+    CXX_STANDARD_REQUIRED ON
+    CXX_EXTENSIONS OFF
+    CXX_VISIBILITY_PRESET hidden
+    VISIBILITY_INLINES_HIDDEN ON
+)
+
+###############################################
+# Dependencies
+###############################################
+
+set(JOBRENDER_PRIVATE_LIBS
+    Threads::Threads
+    atomic
+    PkgConfig::XkbCommon
+    PkgConfig::LibInput
+    PkgConfig::LibUdev
+    PkgConfig::Harfbuzz
+)
+
+set(JOBRENDER_PC_PRIVATE_REQUIRES
+    xkbcommon
+    libinput
+    libudev
+    harfbuzz
+)
+
+if(HAS_SIMPLE_KMS OR HAS_FULL_KMS)
+    list(APPEND JOBRENDER_PRIVATE_LIBS PkgConfig::LibDrm)
+    list(APPEND JOBRENDER_PC_PRIVATE_REQUIRES libdrm)
+endif()
+
+if(HAS_FULL_KMS)
+    list(APPEND JOBRENDER_PRIVATE_LIBS
+        PkgConfig::LibGbm
+        PkgConfig::LibEgl
+    )
+
+    list(APPEND JOBRENDER_PC_PRIVATE_REQUIRES
+        gbm
+        egl
+    )
+
+    if(HAS_DRI)
+        list(APPEND JOBRENDER_PRIVATE_LIBS PkgConfig::LibDri)
+        list(APPEND JOBRENDER_PC_PRIVATE_REQUIRES dri)
+    endif()
+endif()
+
+if(HAS_WAYLAND)
+    list(APPEND JOBRENDER_PRIVATE_LIBS
+        PkgConfig::WaylandCursor
+        PkgConfig::LibEgl
+        PkgConfig::WaylandEgl
+    )
+
+    list(APPEND JOBRENDER_PC_PRIVATE_REQUIRES
+        wayland-cursor
+        egl
+        wayland-egl
+    )
+
+    if(JOB_BUILD_RENDER_WAYLAND_CLIENT OR JOB_BUILD_RENDER_WAYLAND_SERVER)
+        list(APPEND JOBRENDER_PRIVATE_LIBS PkgConfig::XWayland)
+        list(APPEND JOBRENDER_PC_PRIVATE_REQUIRES xwayland)
+    endif()
+
+    if(JOB_BUILD_RENDER_WAYLAND_CLIENT)
+        list(APPEND JOBRENDER_PRIVATE_LIBS PkgConfig::WaylandClient)
+        list(APPEND JOBRENDER_PC_PRIVATE_REQUIRES wayland-client)
+    endif()
+
+    if(JOB_BUILD_RENDER_WAYLAND_SERVER)
+        list(APPEND JOBRENDER_PRIVATE_LIBS PkgConfig::WaylandServer)
+        list(APPEND JOBRENDER_PC_PRIVATE_REQUIRES wayland-server)
+    endif()
+endif()
+
+list(REMOVE_DUPLICATES JOBRENDER_PRIVATE_LIBS)
+list(REMOVE_DUPLICATES JOBRENDER_PC_PRIVATE_REQUIRES)
+
+target_link_libraries(JosephsOddBuilder_Render
+    PUBLIC
+        Job::Core
+        Job::Threads
+        Job::IO
+    PRIVATE
+        ${JOBRENDER_PRIVATE_LIBS}
+)
+
+###############################################
+# Include directories
+###############################################
+
 target_include_directories(JosephsOddBuilder_Render PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render>
 
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/backend>
-    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/backend>
-
-    ## temp
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/input>
-    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/input>
-
-    # export file
+    ## export file
     $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
 )
 
-if(JOB_BUILD_RENDER_KMS)
-    if(HAS_SIMPLE_KMS)
-        target_include_directories(JosephsOddBuilder_Render PUBLIC
-            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/kms_simple>
-            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/kms_simple>
-        )
-        target_include_directories(JosephsOddBuilder_Render PRIVATE
-            ${LibDrm_INCLUDE_DIRS}
-        )
+set(JOBRENDER_PC_FLAGS "-I\${includedir}")
+
+foreach(include_dir IN LISTS JOBRENDER_INCLUDE_DIRS)
+    set(install_dir "${include_dir}")
+
+    if(include_dir STREQUAL "wayland-client")
+        set(install_dir wayland_client)
+    elseif(include_dir STREQUAL "wayland-server")
+        set(install_dir wayland_server)
     endif()
 
-    if(HAS_FULL_KMS)
-        target_include_directories(JosephsOddBuilder_Render PUBLIC
-            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/buffer>
-            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/buffer>
-
-            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/drm>
-            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/drm>
-
-            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/gbm>
-            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/gbm>
-
-            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/egl>
-            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/egl>
-
-            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/sync>
-            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/sync>
-
-            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/present>
-            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/present>
-        )
-        target_include_directories(JosephsOddBuilder_Render PRIVATE
-            # PkgConfig::LibDrm
-            ${LibGbm_INCLUDE_DIRS}
-            ${LibEgl_INCLUDE_DIRS}
-        )
-    endif()
-endif()
-
-
-if(JOB_BUILD_RENDER_FB)
     target_include_directories(JosephsOddBuilder_Render PUBLIC
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/fb>
-        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/fb>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/${include_dir}>
+        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/${install_dir}>
     )
-endif()
 
+    list(APPEND JOBRENDER_PC_FLAGS "-I\${includedir}/${install_dir}")
+endforeach()
 
-
-if(JOB_BUILD_RENDER_WAYLAND)
-    target_include_directories(JosephsOddBuilder_Render PUBLIC
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/wayland>
-        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/wayland>
-    )
-    target_compile_definitions(JosephsOddBuilder_Render PUBLIC JOB_RENDER_HAS_WAYLAND)
-
-    if(JOB_BUILD_RENDER_WAYLAND_CLIENT)
-        target_include_directories(JosephsOddBuilder_Render PUBLIC
-            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/wayland-client>
-            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/wayland_client>
-        )
-        target_compile_definitions(JosephsOddBuilder_Render PUBLIC JOB_RENDER_HAS_WAYLAND_CLIENT)
-    endif()
-
-    if(JOB_BUILD_RENDER_WAYLAND_SERVER)
-        target_include_directories(JosephsOddBuilder_Render PUBLIC
-            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/wayland-server>
-            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/job_render/wayland_server>
-        )
-        target_compile_definitions(JosephsOddBuilder_Render PUBLIC JOB_RENDER_HAS_WAYLAND_SERVER)
-    endif()
-endif()
-
+###############################################
+# Installation
+###############################################
 
 install(TARGETS JosephsOddBuilder_Render
-    EXPORT JosephsOddBuilderRenderTargets
+    EXPORT JobRenderTargets
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
     INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )
 
-install(FILES ${JOBRENDER_HEADERS}              DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render)
-install(FILES ${JOB_RENDER_EXPORT_FILE}         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render)
-
-if(JOB_BUILD_RENDER_KMS)
-
-    if(HAS_SIMPLE_KMS)
-        install(FILES ${JOBRENDER_KMS_SIMPLE_HEADERS}           DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/kms_simple)
-        install(FILES ${JOBRENDER_KMS_SIMPLE_BACKEND_HEADERS}   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/backend)
-    endif()
-
-    if(HAS_FULL_KMS)
-        install(FILES ${JOBRENDER_BUFFER_HEADERS}       DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/buffer)
-        install(FILES ${JOBRENDER_DRM_HEADERS}          DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/drm)
-        install(FILES ${JOBRENDER_GBM_HEADERS}          DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/gbm)
-        install(FILES ${JOBRENDER_EGL_HEADERS}          DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/egl)
-        install(FILES ${JOBRENDER_SYNC_HEADERS}         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/sync)
-        install(FILES ${JOBRENDER_PRESENT_HEADERS}      DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/present)
-        install(FILES ${JOBRENDER_KMS_BACKEND_HEADERS}  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/backend)
-    endif()
-
-endif()
+install(FILES ${JOBRENDER_EXPORT}        DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render)
+install(FILES ${JOBRENDER_HEADERS}       DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render)
+install(FILES ${JOBRENDER_INPUT_HEADERS} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/input)
 
 if(JOB_BUILD_RENDER_FB)
-    install(FILES ${JOBRENDER_FB_HEADERS}           DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/fb)
-    install(FILES ${JOBRENDER_FB_BACKEND_HEADERS}   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/backend)
+    install(FILES ${JOBRENDER_FB_HEADERS}         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/fb)
+    install(FILES ${JOBRENDER_FB_BACKEND_HEADERS} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/backend)
 endif()
 
-if(JOB_BUILD_RENDER_WAYLAND)
-    install(FILES ${JOBRENDER_WAYLAND_HEADERS}  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/wayland)
-    if(JOB_BUILD_RENDER_WAYLAND_CLIENT)
-        install(FILES ${JOBRENDER_WAYLAND_CLIENT_HEADERS}   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/wayland_client)
+if(HAS_SIMPLE_KMS)
+    install(FILES ${JOBRENDER_KMS_SIMPLE_HEADERS}         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/kms_simple)
+    install(FILES ${JOBRENDER_KMS_SIMPLE_BACKEND_HEADERS} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/backend)
+endif()
+
+if(HAS_FULL_KMS)
+    install(FILES ${JOBRENDER_BUFFER_HEADERS}      DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/buffer)
+    install(FILES ${JOBRENDER_DRM_HEADERS}         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/drm)
+    install(FILES ${JOBRENDER_GBM_HEADERS}         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/gbm)
+    install(FILES ${JOBRENDER_EGL_HEADERS}         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/egl)
+    install(FILES ${JOBRENDER_SYNC_HEADERS}        DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/sync)
+    install(FILES ${JOBRENDER_PRESENT_HEADERS}     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/present)
+    install(FILES ${JOBRENDER_KMS_BACKEND_HEADERS} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/backend)
+endif()
+
+if(HAS_WAYLAND)
+    if(JOBRENDER_WAYLAND_HEADERS)
+        install(FILES ${JOBRENDER_WAYLAND_HEADERS} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/wayland)
     endif()
 
-    if(JOB_BUILD_RENDER_WAYLAND_SERVER)
-        install(FILES ${JOBRENDER_WAYLAND_SERVER_HEADERS}   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/wayland_server)
+    if(JOB_BUILD_RENDER_WAYLAND_CLIENT AND JOBRENDER_WAYLAND_CLIENT_HEADERS)
+        install(FILES ${JOBRENDER_WAYLAND_CLIENT_HEADERS} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/wayland_client)
+    endif()
+
+    if(JOB_BUILD_RENDER_WAYLAND_SERVER AND JOBRENDER_WAYLAND_SERVER_HEADERS)
+        install(FILES ${JOBRENDER_WAYLAND_SERVER_HEADERS} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/job_render/wayland_server)
     endif()
 endif()
 
+# [pkgconfig]
+foreach(definition IN LISTS JOBRENDER_COMPILE_DEFINITIONS)
+    list(APPEND JOBRENDER_PC_FLAGS "-D${definition}")
+endforeach()
 
+if(NOT BUILD_SHARED_LIBS)
+    list(APPEND JOBRENDER_PC_FLAGS "-DJOBRENDER_STATIC_DEFINE")
+endif()
 
-# TODO later once all deps are really known
-# set(PKGCONFIG_INSTALL_DIR   "${CMAKE_INSTALL_LIBDIR}/pkgconfig")
-# set(PKGCONFIG_FILE          "${CMAKE_CURRENT_BINARY_DIR}/job_render.pc")
-# configure_file(
-#     "${CMAKE_CURRENT_SOURCE_DIR}/jobrender.pc.in"
-#     "${PKGCONFIG_FILE}"
-#     @ONLY
-# )
-# install(FILES "${PKGCONFIG_FILE}"   DESTINATION "${PKGCONFIG_INSTALL_DIR}")
+string(JOIN " " JOBRENDER_PC_CFLAGS ${JOBRENDER_PC_FLAGS})
+string(JOIN " " JOBRENDER_PC_REQUIRES_PRIVATE ${JOBRENDER_PC_PRIVATE_REQUIRES})
 
-# if(JOB_BUILD_RENDER_KMS)
-#     set(PKGCONFIG_KMS_FILE "${CMAKE_CURRENT_BINARY_DIR}/job_render_kms.pc")
-#     configure_file(
-#         "${CMAKE_CURRENT_SOURCE_DIR}/jobrender_kms.pc.in"
-#         "${PKGCONFIG_KMS_FILE}"
-#         @ONLY
-#     )
-#     install(FILES "${PKGCONFIG_KMS_FILE}"   DESTINATION "${PKGCONFIG_INSTALL_DIR}")
-# endif()
+set(PKGCONFIG_INSTALL_DIR "${CMAKE_INSTALL_LIBDIR}/pkgconfig")
+set(PKGCONFIG_FILE "${CMAKE_CURRENT_BINARY_DIR}/JobRender.pc")
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/JobRender.pc.in" "${PKGCONFIG_FILE}" @ONLY)
+install(FILES "${PKGCONFIG_FILE}" DESTINATION "${PKGCONFIG_INSTALL_DIR}")
 
-# if(JOB_BUILD_RENDER_FB)
-#     set(PKGCONFIG_FB_FILE "${CMAKE_CURRENT_BINARY_DIR}/job_render_fb.pc")
-#     configure_file(
-#         "${CMAKE_CURRENT_SOURCE_DIR}/jobrender_fb.pc.in"
-#         "${PKGCONFIG_FB_FILE}"
-#         @ONLY
-#     )
-#     install(FILES "${PKGCONFIG_FB_FILE}"    DESTINATION "${PKGCONFIG_INSTALL_DIR}")
-# endif()
+# [Cmake packaging]
+set(JOBRENDER_CMAKE_INSTALL ${CMAKE_INSTALL_LIBDIR}/cmake/JobRender)
 
-install(EXPORT JosephsOddBuilderRenderTargets
-    FILE JosephsOddBuilderRenderTargets.cmake
-    NAMESPACE JOB::
-    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/JosephsOddBuilderRender
+install(EXPORT JobRenderTargets
+    FILE JobRenderTargets.cmake
+    NAMESPACE Job::
+    DESTINATION "${JOBRENDER_CMAKE_INSTALL}"
 )
+
+set(JOBRENDER_VERSION_FILE "${CMAKE_CURRENT_BINARY_DIR}/JobRenderConfigVersion.cmake")
+write_basic_package_version_file(
+    "${JOBRENDER_VERSION_FILE}"
+    VERSION ${PROJECT_VERSION}
+    COMPATIBILITY SameMajorVersion
+)
+install(FILES ${JOBRENDER_VERSION_FILE} DESTINATION ${JOBRENDER_CMAKE_INSTALL})
+
+set(JOBRENDER_CONFIG_FILE ${CMAKE_CURRENT_BINARY_DIR}/JobRenderConfig.cmake)
+configure_package_config_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/JobRenderConfig.cmake.in"
+    "${JOBRENDER_CONFIG_FILE}"
+    INSTALL_DESTINATION "${JOBRENDER_CMAKE_INSTALL}"
+)
+install(FILES ${JOBRENDER_CONFIG_FILE} DESTINATION ${JOBRENDER_CMAKE_INSTALL})

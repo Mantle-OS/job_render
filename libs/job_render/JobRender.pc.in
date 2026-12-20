@@ -1,0 +1,13 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@/job_render
+
+Name: JobRender
+Description: Render library for JOB (Joseph's Odd Builder)
+Version: @PROJECT_VERSION@
+Requires: JobCore JobThreads JobIO
+Requires.private: @JOBRENDER_PC_REQUIRES_PRIVATE@
+Libs: -L${libdir} -lJobRender
+Libs.private: -latomic -pthread
+Cflags: @JOBRENDER_PC_CFLAGS@

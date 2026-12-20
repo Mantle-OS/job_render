@@ -1,0 +1,64 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+find_dependency(Threads)
+find_dependency(PkgConfig)
+
+if(NOT TARGET Job::Core)
+    find_dependency(JobCore CONFIG)
+endif()
+
+if(NOT TARGET Job::Threads)
+    find_dependency(JobThreads CONFIG)
+endif()
+
+if(NOT TARGET Job::IO)
+    find_dependency(JobIO CONFIG)
+endif()
+
+# [base dependencies]
+pkg_check_modules(XkbCommon REQUIRED IMPORTED_TARGET xkbcommon)
+pkg_check_modules(LibInput  REQUIRED IMPORTED_TARGET libinput)
+pkg_check_modules(LibUdev   REQUIRED IMPORTED_TARGET libudev)
+pkg_check_modules(Harfbuzz  REQUIRED IMPORTED_TARGET harfbuzz)
+
+# [KMS dependencies]
+if("@HAS_SIMPLE_KMS@" OR "@HAS_FULL_KMS@")
+    pkg_check_modules(LibDrm REQUIRED IMPORTED_TARGET libdrm)
+endif()
+
+if("@HAS_FULL_KMS@")
+    pkg_check_modules(LibGbm REQUIRED IMPORTED_TARGET gbm)
+
+    if("@HAS_DRI@")
+        pkg_check_modules(LibDri REQUIRED IMPORTED_TARGET dri)
+    endif()
+endif()
+
+# [EGL dependencies]
+if("@HAS_FULL_KMS@" OR "@HAS_WAYLAND@")
+    pkg_check_modules(LibEgl REQUIRED IMPORTED_TARGET egl)
+endif()
+
+# [Wayland dependencies]
+if("@HAS_WAYLAND@")
+    pkg_check_modules(WaylandCursor REQUIRED IMPORTED_TARGET wayland-cursor)
+    pkg_check_modules(WaylandEgl    REQUIRED IMPORTED_TARGET wayland-egl)
+
+    if("@JOB_BUILD_RENDER_WAYLAND_CLIENT@" OR "@JOB_BUILD_RENDER_WAYLAND_SERVER@")
+        pkg_check_modules(XWayland REQUIRED IMPORTED_TARGET xwayland)
+    endif()
+
+    if("@JOB_BUILD_RENDER_WAYLAND_CLIENT@")
+        pkg_check_modules(WaylandClient REQUIRED IMPORTED_TARGET wayland-client)
+    endif()
+
+    if("@JOB_BUILD_RENDER_WAYLAND_SERVER@")
+        pkg_check_modules(WaylandServer REQUIRED IMPORTED_TARGET wayland-server)
+    endif()
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/JobRenderTargets.cmake")
+
+check_required_components(JobRender)

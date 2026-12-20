@@ -8,9 +8,9 @@
 
 #include "job_egl_config.h"
 
+#include "jobrender_export.h"
 namespace job::render {
-
-class JobEglSurface
+class JOBRENDER_EXPORT JobEglSurface
 {
 public:
     using Ptr  = std::shared_ptr<JobEglSurface>;

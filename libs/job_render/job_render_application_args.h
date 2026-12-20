@@ -5,6 +5,7 @@
 #include <string>
 #include <string_view>
 
+#include "jobrender_export.h"
 namespace job::render {
 
 enum class RenderBackend : std::uint8_t
@@ -16,7 +17,8 @@ enum class RenderBackend : std::uint8_t
     Ansi
 };
 
-class JobRenderApplicationArgs
+
+class JOBRENDER_EXPORT JobRenderApplicationArgs
 {
 public:
     using Ptr  = std::shared_ptr<JobRenderApplicationArgs>;

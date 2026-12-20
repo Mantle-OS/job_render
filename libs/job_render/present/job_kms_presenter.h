@@ -16,9 +16,9 @@
 #include "job_present_entry.h"
 #include "job_present_queue.h"
 
+#include "jobrender_export.h"
 namespace job::render {
-
-class JobKmsPresenter
+class JOBRENDER_EXPORT JobKmsPresenter
 {
 public:
     using Ptr  = std::shared_ptr<JobKmsPresenter>;

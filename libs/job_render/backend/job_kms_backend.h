@@ -19,9 +19,9 @@
 
 #include "job_kms_presenter.h"
 
+#include "jobrender_export.h"
 namespace job::render {
-
-class JobKmsBackend
+class JOBRENDER_EXPORT JobKmsBackend
 {
 public:
     using Ptr  = std::shared_ptr<JobKmsBackend>;

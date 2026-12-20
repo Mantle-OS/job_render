@@ -4,9 +4,9 @@
 #include <memory>
 #include <utility>
 
+#include "jobrender_export.h"
 namespace job::render {
-
-class JobDrmFramebufferRegistration
+class JOBRENDER_EXPORT JobDrmFramebufferRegistration
 {
 public:
     using Ptr  = std::shared_ptr<JobDrmFramebufferRegistration>;
